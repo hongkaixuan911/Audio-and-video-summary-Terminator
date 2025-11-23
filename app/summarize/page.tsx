@@ -1,5 +1,5 @@
 "use client"
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { Check, Edit3, BarChart3, Clock, Download, Copy } from 'lucide-react'
 import { toMarkdown } from '../../lib/markdown'
@@ -42,6 +42,7 @@ export default function SummarizePage() {
   }
 
   return (
+    <Suspense fallback={<div className="flex h-screen w-full bg-[#050505] text-gray-400 items-center justify-center">加载中...</div>}>
     <div className="flex h-screen w-full bg-[#050505] text-gray-200 overflow-hidden">
       <div className="w-[45%] min-w-[400px] flex flex-col border-l border-white/5 bg-[#0a0a0a]/80 backdrop-blur-xl relative">
         <div className="h-auto border-b border-white/5 p-4 space-y-3 z-20">
@@ -91,6 +92,6 @@ export default function SummarizePage() {
         </div>
       </div>
     </div>
+    </Suspense>
   )
 }
-
